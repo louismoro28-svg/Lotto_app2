@@ -1,0 +1,69 @@
+{
+  "lotteries": [
+    {
+      "state": "NY",
+      "game": "win4"
+    },
+    {
+      "state": "NY",
+      "game": "play3"
+    },
+    {
+      "state": "FL",
+      "game": "pick4"
+    },
+    {
+      "state": "FL",
+      "game": "pick3"
+    },
+    {
+      "state": "TX",
+      "game": "daily4"
+    },
+    {
+      "state": "MULTI",
+      "game": "mega_millions"
+    },
+    {
+      "state": "MULTI",
+      "game": "powerball"
+    }
+  ],
+  "prediction_settings": {
+    "top_n_predictions": 20,
+    "lookback_days": 30,
+    "position_lookback_days": 100,
+    "decay_factor": 0.98
+  },
+  "schedule": {
+    "morning_hour": 9,
+    "morning_minute": 0,
+    "evening_hour": 23,
+    "evening_minute": 0
+  },
+  "notifications": {
+    "email": {
+      "enabled": true,
+      "sender": "your_email@gmail.com",
+      "password": "your_password_or_app_password",
+      "receiver": "receiver_email@example.com",
+      "smtp_server": "smtp.gmail.com",
+      "smtp_port": 587
+    },
+    "pushbullet": {
+      "enabled": false,
+      "api_key": "your_pushbullet_api_key"
+    },
+    "sms": {
+      "enabled": true,
+      "twilio_sid": "your_twilio_sid",
+      "twilio_auth_token": "your_twilio_auth_token",
+      "twilio_phone": "+1234567890",
+      "target_phone": "+1234567890"
+    }
+  },
+  "api_protection": {
+    "enabled": true,
+    "key": "mysecretkey123"
+  }
+}

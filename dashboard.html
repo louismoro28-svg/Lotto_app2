@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lottery Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</head>
+<body>
+    <h1>Lottery Dashboard</h1>
+    <section>
+        <h2>Tomorrow's Predictions</h2>
+        <div>
+            <label>Game:</label>
+            <select id="gameFilter">
+                <option value="">All Games</option>
+                {% for game in games_list %}
+                    <option value="{{ game }}">{{ game }}</option>
+                {% endfor %}
+            </select>
+            <button onclick="loadPredictions()">Refresh Predictions</button>
+            <button onclick="downloadPredictions()">Download Predictions CSV</button>
+        </div>
+        <div id="predictionsPanel"></div>
+    </section>
+    <hr>
+    <section>
+        <h2>Weekly Performance</h2>
+        <table id="reportTable">
+            <thead>
+                <tr>
+                    <th>Game</th>
+                    <th>Predictions</th>
+                    <th>Hits</th>
+                    <th>Hit Rate (%)</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <canvas id="trendChart" height="100"></canvas>
+        <div id="weeklyDownloads" style="margin-top:10px;"></div>
+    </section>
+    <hr>
+    <section>
+        <h2>Archived Predictions</h2>
+        <input type="date" id="historyDate">
+        <button onclick="loadArchivedPredictions()">View Archived Predictions</button>
+        <div id="archivedPanel"></div>
+    </section>
+    <hr>
+    <section>
+        <h2>Backtest Analytics</h2>
+        <label>Start Date:</label>
+        <input type="date" id="backtestStart">
+        <label>End Date:</label>
+        <input type="date" id="backtestEnd">
+        <label>Game:</label>
+        <select id="backtestGame">
+            <option value="">All Games</option>
+            {% for game in games_list %}
+                <option value="{{ game }}">{{ game }}</option>
+            {% endfor %}
+        </select>
+        <button onclick="runBacktest()">Run Backtest</button>
+        <div id="backtestTable"></div>
+        <canvas id="backtestChart" height="100"></canvas>
+    </section>
+    <hr>
+    <section>
+        <h2>Generate Historical Weekly Report</h2>
+        <label>Week Start Date:</label>
+        <input type="date" id="historicalWeekStart">
+        <button onclick="generateHistoricalReport()">Generate Report</button>
+        <div id="historicalReportDownloads"></div>
+    </section>
+</body>
+</html>
